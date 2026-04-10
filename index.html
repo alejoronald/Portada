@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
 <meta charset="UTF-8">
-<title>Dashboard Cover</title>
+<title>Dashboard Cover – Auditoría Continua</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   * { margin:0; padding:0; box-sizing:border-box; }
-  html, body { width:1280px; height:720px; overflow:hidden; background:#020818; }
+  html, body { width:1280px; height:720px; overflow:hidden; background:#071a0e; }
   canvas { position:absolute; top:0; left:0; width:1280px; height:720px; z-index:1; }
   .content {
     position:absolute; inset:0; z-index:3;
@@ -16,9 +16,9 @@
     opacity:0; animation:fadeUp 1.6s ease-out forwards; animation-delay:0.5s;
   }
   #txt-presents { font-family:'Inter',sans-serif; font-size:11px; font-weight:600; letter-spacing:6px; text-transform:uppercase; margin-bottom:16px; }
-  #txt-title { font-family:'Inter',sans-serif; font-size:60px; font-weight:800; letter-spacing:-0.5px; line-height:1.06; margin-bottom:14px; }
+  #txt-title    { font-family:'Inter',sans-serif; font-size:60px; font-weight:800; letter-spacing:-0.5px; line-height:1.06; margin-bottom:14px; }
   .divider-line { width:60px; height:2px; border-radius:2px; margin-bottom:18px; }
-  #txt-desc { font-family:'Inter',sans-serif; font-size:15px; font-weight:300; letter-spacing:0.3px; margin-bottom:26px; max-width:700px; }
+  #txt-desc     { font-family:'Inter',sans-serif; font-size:15px; font-weight:300; letter-spacing:0.3px; margin-bottom:26px; max-width:700px; }
   #txt-sub-wrap { font-family:'Inter',sans-serif; font-size:10px; font-weight:600; letter-spacing:3.5px; text-transform:uppercase; border-top:1px solid rgba(255,255,255,0.08); padding-top:14px; display:inline-block; }
   .nav-bar {
     position:absolute; bottom:0; left:0;
@@ -54,33 +54,6 @@
 </div>
 
 <div class="nav-bar" id="navBar">
-
-  <!-- ═══════════════════════════════════════════════════════
-       BOTONES DESACTIVADOS — quitar comentario para reactivar
-  ════════════════════════════════════════════════════════ -->
-
-  <!--
-  <button class="nav-btn" id="btn1">
-    <svg class="btn-icon" viewBox="0 0 24 24" fill="white">
-      <rect x="3" y="3" width="8" height="5" rx="1"/>
-      <rect x="13" y="3" width="8" height="5" rx="1" opacity="0.5"/>
-      <rect x="3" y="10" width="8" height="11" rx="1" opacity="0.65"/>
-      <rect x="13" y="10" width="8" height="11" rx="1" opacity="0.35"/>
-    </svg>
-    <span id="btn1-label"></span>
-  </button>
-
-  <button class="nav-btn" id="btn2">
-    <svg class="btn-icon" viewBox="0 0 24 24" fill="white">
-      <path d="M5 12h2v5H5zm4-4h2v9H9zm4-4h2v13h-2zm4 8h2v5h-2z"/>
-    </svg>
-    <span id="btn2-label"></span>
-  </button>
-  -->
-
-  <!-- ═══════════════════════════════════════════════════════
-       BOTÓN ACTIVO
-  ════════════════════════════════════════════════════════ -->
   <button class="nav-btn" id="btn3">
     <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/>
@@ -89,55 +62,31 @@
     </svg>
     <span id="btn3-label"></span>
   </button>
-
-  <!--
-  <button class="nav-btn" id="btn4">
-    <svg class="btn-icon" viewBox="0 0 24 24" fill="white">
-      <path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zM12 20c-4.42 0-8-3.58-8-8s3.58-8 8-8 8 3.58 8 8-3.58 8-8 8zm.5-13H11v6l5.25 3.15.75-1.23-4.5-2.67V7z"/>
-    </svg>
-    <span id="btn4-label"></span>
-  </button>
-  -->
-
 </div>
 
 <script>
-/* ╔══════════════════════════════════════════════════════════╗
-   ║                   CONFIGURACIÓN                          ║
-   ║   Edita estos valores para personalizar la portada       ║
-   ╚══════════════════════════════════════════════════════════╝ */
 const CONFIG = {
-
-  /* ── Textos ── */
   presents : "Equipo",
   title    : "Auditoría Continua",
   desc     : "Control continuo. Confianza total.",
   subtitle : "",
   round    : "CORBETA",
+  btn3     : "Ingresar",
 
-  /* ── Botones ── solo btn3 activo, los demás comentados ──
-     Para reactivar: descomentar en HTML y quitar // aquí    */
-  // btn1 : "Executive Summary",
-  // btn2 : "Performance",
-  btn3    : "Ingresar",
-  // btn4 : "Temporal Analysis",
+  /* ── Paleta verde #A3D798 ── */
+  color_bg        : "#071a0e",
+  color_p1        : "#A3D798",
+  color_p2        : "#4ade80",
+  color_p3        : "#86efac",
+  color_accent    : "#A3D798",
+  color_title     : "#ffffff",
+  color_nav_hover : "#A3D798",
 
-  /* ── Colores HEX ── */
-  color_bg       : "#020818",
-  color_p1       : "#1a6fff",
-  color_p2       : "#00c6ff",
-  color_p3       : "#a855f7",
-  color_accent   : "#00c6ff",
-  color_title    : "#ffffff",
-  color_nav_hover: "#1a6fff",
-
-  /* ── Partículas ── */
   particle_count    : 200,
   particle_max_dist : 130,
   particle_speed    : 0.55,
   hub_count         : 18,
 };
-/* ╚══════════════════════════════════════════════════════════╝ */
 
 function hexRGB(h) {
   return { r:parseInt(h.slice(1,3),16), g:parseInt(h.slice(3,5),16), b:parseInt(h.slice(5,7),16) };
@@ -146,8 +95,6 @@ function rgba(hex, a) {
   const {r,g,b} = hexRGB(hex);
   return `rgba(${r},${g},${b},${a})`;
 }
-
-/* Aplica texto solo si el elemento existe en el DOM */
 function setText(id, val) {
   const el = document.getElementById(id);
   if (el && val !== undefined) el.textContent = val;
@@ -158,10 +105,7 @@ setText('txt-title',    CONFIG.title);
 setText('txt-desc',     CONFIG.desc);
 setText('txt-sub',      CONFIG.subtitle);
 setText('txt-round',    CONFIG.round);
-// setText('btn1-label', CONFIG.btn1);
-// setText('btn2-label', CONFIG.btn2);
 setText('btn3-label',   CONFIG.btn3);
-// setText('btn4-label', CONFIG.btn4);
 
 const {r:tr,g:tg,b:tb} = hexRGB(CONFIG.color_title);
 const {r:ar,g:ag,b:ab} = hexRGB(CONFIG.color_accent);
@@ -170,9 +114,9 @@ const {r:nr,g:ng,b:nb} = hexRGB(CONFIG.color_nav_hover);
 document.getElementById('txt-presents').style.color   = `rgba(${ar},${ag},${ab},0.65)`;
 document.getElementById('txt-title').style.color      = CONFIG.color_title;
 document.getElementById('txt-title').style.textShadow = `0 0 60px rgba(${tr},${tg},${tb},0.38), 0 2px 20px rgba(0,0,0,0.9)`;
-document.getElementById('txt-desc').style.color       = `rgba(${ar},${ag},${ab},0.62)`;
-document.getElementById('txt-sub-wrap').style.color   = `rgba(${ar},${ag},${ab},0.32)`;
-document.getElementById('txt-round').style.color      = `rgba(${ar},${ag},${ab},0.55)`;
+document.getElementById('txt-desc').style.color       = `rgba(${ar},${ag},${ab},0.72)`;
+document.getElementById('txt-sub-wrap').style.color   = `rgba(${ar},${ag},${ab},0.42)`;
+document.getElementById('txt-round').style.color      = `rgba(${ar},${ag},${ab},0.65)`;
 document.getElementById('divLine').style.background   = `linear-gradient(90deg,transparent,${CONFIG.color_accent},transparent)`;
 document.getElementById('navBar').style.background    = `linear-gradient(to top,${CONFIG.color_bg}f8 60%,transparent)`;
 
@@ -190,7 +134,7 @@ document.querySelector('html').style.background = CONFIG.color_bg;
 document.querySelector('body').style.background = CONFIG.color_bg;
 
 /* ══ CANVAS PARTÍCULAS ══ */
-const cv = document.getElementById('c');
+const cv  = document.getElementById('c');
 const ctx = cv.getContext('2d');
 const W = 1280, H = 720;
 cv.width = W; cv.height = H;
@@ -199,7 +143,7 @@ const COLORS = [CONFIG.color_p1, CONFIG.color_p2, CONFIG.color_p3];
 const particles = [];
 for (let i = 0; i < CONFIG.particle_count; i++) {
   const isHub = i < CONFIG.hub_count;
-  const spd = CONFIG.particle_speed;
+  const spd   = CONFIG.particle_speed;
   particles.push({
     x: Math.random()*W, y: Math.random()*H,
     vx: (Math.random()-0.5)*spd*(isHub?0.5:1),
@@ -218,79 +162,105 @@ function spawnPulse() {
   const b = particles[Math.floor(Math.random()*particles.length)];
   const dx = a.x-b.x, dy = a.y-b.y;
   if (Math.sqrt(dx*dx+dy*dy) < CONFIG.particle_max_dist)
-    pulses.push({a,b,progress:0,speed:0.012+Math.random()*0.018,color:a.color});
+    pulses.push({a, b, progress:0, speed:0.012+Math.random()*0.018, color:a.color});
 }
 
 let t = 0;
 function draw() {
-  ctx.fillStyle = CONFIG.color_bg; ctx.fillRect(0,0,W,H);
-  const cg = ctx.createRadialGradient(W/2,H/2,0,W/2,H/2,W*0.55);
-  cg.addColorStop(0, rgba(CONFIG.color_p1,0.07));
-  cg.addColorStop(0.5,rgba(CONFIG.color_p2,0.03));
-  cg.addColorStop(1,'transparent');
-  ctx.fillStyle=cg; ctx.fillRect(0,0,W,H);
+  ctx.fillStyle = CONFIG.color_bg;
+  ctx.fillRect(0, 0, W, H);
 
+  /* Halo central verde */
+  const cg = ctx.createRadialGradient(W/2, H/2, 0, W/2, H/2, W*0.55);
+  cg.addColorStop(0,   rgba(CONFIG.color_p1, 0.07));
+  cg.addColorStop(0.5, rgba(CONFIG.color_p2, 0.03));
+  cg.addColorStop(1,   'transparent');
+  ctx.fillStyle = cg;
+  ctx.fillRect(0, 0, W, H);
+
+  /* Mover partículas */
   for (const p of particles) {
-    p.x += p.vx+Math.sin(t*p.spd+p.phase)*0.35;
-    p.y += p.vy+Math.cos(t*p.spd*0.8+p.phase)*0.25;
-    if(p.x<-20)p.x=W+20; if(p.x>W+20)p.x=-20;
-    if(p.y<-20)p.y=H+20; if(p.y>H+20)p.y=-20;
+    p.x += p.vx + Math.sin(t*p.spd+p.phase)*0.35;
+    p.y += p.vy + Math.cos(t*p.spd*0.8+p.phase)*0.25;
+    if(p.x<-20) p.x=W+20; if(p.x>W+20) p.x=-20;
+    if(p.y<-20) p.y=H+20; if(p.y>H+20) p.y=-20;
   }
 
-  for (let i=0;i<particles.length;i++) {
-    for (let j=i+1;j<particles.length;j++) {
-      const a=particles[i],b=particles[j];
-      const dx=a.x-b.x,dy=a.y-b.y,dist=Math.sqrt(dx*dx+dy*dy);
-      if(dist>CONFIG.particle_max_dist)continue;
-      const alpha=(1-dist/CONFIG.particle_max_dist)*(a.hub||b.hub?0.35:0.18);
-      const lg=ctx.createLinearGradient(a.x,a.y,b.x,b.y);
-      lg.addColorStop(0,rgba(a.color,alpha)); lg.addColorStop(1,rgba(b.color,alpha));
-      ctx.beginPath(); ctx.moveTo(a.x,a.y); ctx.lineTo(b.x,b.y);
-      ctx.strokeStyle=lg; ctx.lineWidth=a.hub||b.hub?0.9:0.5; ctx.stroke();
+  /* Líneas entre partículas cercanas */
+  for (let i=0; i<particles.length; i++) {
+    for (let j=i+1; j<particles.length; j++) {
+      const a=particles[i], b=particles[j];
+      const dx=a.x-b.x, dy=a.y-b.y, dist=Math.sqrt(dx*dx+dy*dy);
+      if (dist > CONFIG.particle_max_dist) continue;
+      const alpha = (1-dist/CONFIG.particle_max_dist) * (a.hub||b.hub ? 0.35 : 0.18);
+      const lg = ctx.createLinearGradient(a.x, a.y, b.x, b.y);
+      lg.addColorStop(0, rgba(a.color, alpha));
+      lg.addColorStop(1, rgba(b.color, alpha));
+      ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y);
+      ctx.strokeStyle = lg;
+      ctx.lineWidth   = a.hub||b.hub ? 0.9 : 0.5;
+      ctx.stroke();
     }
   }
 
-  if(t%5===0)spawnPulse();
-  for(let i=pulses.length-1;i>=0;i--){
-    const p=pulses[i]; p.progress+=p.speed;
-    if(p.progress>1){pulses.splice(i,1);continue;}
-    const px=p.a.x+(p.b.x-p.a.x)*p.progress, py=p.a.y+(p.b.y-p.a.y)*p.progress;
-    const tp=Math.max(0,p.progress-0.18);
-    const tx2=p.a.x+(p.b.x-p.a.x)*tp, ty2=p.a.y+(p.b.y-p.a.y)*tp;
-    const pg=ctx.createLinearGradient(tx2,ty2,px,py);
-    pg.addColorStop(0,rgba(p.color,0)); pg.addColorStop(1,rgba(p.color,0.95));
-    ctx.beginPath(); ctx.moveTo(tx2,ty2); ctx.lineTo(px,py);
-    ctx.strokeStyle=pg; ctx.lineWidth=2; ctx.shadowBlur=10; ctx.shadowColor=p.color; ctx.stroke(); ctx.shadowBlur=0;
-    ctx.beginPath(); ctx.arc(px,py,2.5,0,Math.PI*2);
-    ctx.fillStyle=rgba(p.color,0.9); ctx.shadowBlur=12; ctx.shadowColor=p.color; ctx.fill(); ctx.shadowBlur=0;
+  /* Pulsos viajeros */
+  if (t%5===0) spawnPulse();
+  for (let i=pulses.length-1; i>=0; i--) {
+    const p = pulses[i];
+    p.progress += p.speed;
+    if (p.progress > 1) { pulses.splice(i,1); continue; }
+    const px = p.a.x+(p.b.x-p.a.x)*p.progress;
+    const py = p.a.y+(p.b.y-p.a.y)*p.progress;
+    const tp = Math.max(0, p.progress-0.18);
+    const tx2 = p.a.x+(p.b.x-p.a.x)*tp;
+    const ty2 = p.a.y+(p.b.y-p.a.y)*tp;
+    const pg = ctx.createLinearGradient(tx2, ty2, px, py);
+    pg.addColorStop(0, rgba(p.color, 0));
+    pg.addColorStop(1, rgba(p.color, 0.95));
+    ctx.beginPath(); ctx.moveTo(tx2, ty2); ctx.lineTo(px, py);
+    ctx.strokeStyle = pg; ctx.lineWidth = 2;
+    ctx.shadowBlur = 10; ctx.shadowColor = p.color;
+    ctx.stroke(); ctx.shadowBlur = 0;
+    ctx.beginPath(); ctx.arc(px, py, 2.5, 0, Math.PI*2);
+    ctx.fillStyle  = rgba(p.color, 0.9);
+    ctx.shadowBlur = 12; ctx.shadowColor = p.color;
+    ctx.fill(); ctx.shadowBlur = 0;
   }
 
-  for(const p of particles){
-    const pulse=Math.sin(t*0.04+p.phase)*0.3+0.7;
-    if(p.hub){
-      const rg=ctx.createRadialGradient(p.x,p.y,0,p.x,p.y,p.r*5);
-      rg.addColorStop(0,rgba(p.color,0.22*pulse)); rg.addColorStop(1,'transparent');
-      ctx.fillStyle=rg; ctx.beginPath(); ctx.arc(p.x,p.y,p.r*5,0,Math.PI*2); ctx.fill();
-      ctx.beginPath(); ctx.arc(p.x,p.y,p.r+4+pulse*3,0,Math.PI*2);
-      ctx.strokeStyle=rgba(p.color,0.18*pulse); ctx.lineWidth=1; ctx.stroke();
+  /* Dibujar partículas */
+  for (const p of particles) {
+    const pulse = Math.sin(t*0.04+p.phase)*0.3+0.7;
+    if (p.hub) {
+      const rg = ctx.createRadialGradient(p.x,p.y,0, p.x,p.y, p.r*5);
+      rg.addColorStop(0, rgba(p.color, 0.22*pulse));
+      rg.addColorStop(1, 'transparent');
+      ctx.fillStyle = rg;
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r*5, 0, Math.PI*2); ctx.fill();
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r+4+pulse*3, 0, Math.PI*2);
+      ctx.strokeStyle = rgba(p.color, 0.18*pulse);
+      ctx.lineWidth = 1; ctx.stroke();
     }
-    ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
-    ctx.fillStyle=rgba(p.color,p.hub?0.9*pulse:0.65*pulse);
-    if(p.hub){ctx.shadowBlur=16;ctx.shadowColor=p.color;}
-    ctx.fill(); ctx.shadowBlur=0;
-    if(p.hub){
-      ctx.beginPath(); ctx.arc(p.x,p.y,p.r*0.35,0,Math.PI*2);
-      ctx.fillStyle='rgba(255,255,255,0.7)'; ctx.fill();
+    ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+    ctx.fillStyle = rgba(p.color, p.hub ? 0.9*pulse : 0.65*pulse);
+    if (p.hub) { ctx.shadowBlur=16; ctx.shadowColor=p.color; }
+    ctx.fill(); ctx.shadowBlur = 0;
+    if (p.hub) {
+      ctx.beginPath(); ctx.arc(p.x, p.y, p.r*0.35, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(255,255,255,0.7)'; ctx.fill();
     }
   }
 
-  const ng=ctx.createLinearGradient(0,H-160,0,H);
-  ng.addColorStop(0,'transparent'); ng.addColorStop(1,CONFIG.color_bg+'f8');
-  ctx.fillStyle=ng; ctx.fillRect(0,H-160,W,160);
+  /* Degradado inferior (nav) */
+  const ng = ctx.createLinearGradient(0, H-160, 0, H);
+  ng.addColorStop(0, 'transparent');
+  ng.addColorStop(1, CONFIG.color_bg+'f8');
+  ctx.fillStyle = ng; ctx.fillRect(0, H-160, W, 160);
 
-  const vg=ctx.createRadialGradient(W/2,H/2,W*0.28,W/2,H/2,W*0.75);
-  vg.addColorStop(0,'transparent'); vg.addColorStop(1,rgba(CONFIG.color_bg,0.7));
-  ctx.fillStyle=vg; ctx.fillRect(0,0,W,H);
+  /* Viñeta bordes */
+  const vg = ctx.createRadialGradient(W/2,H/2, W*0.28, W/2,H/2, W*0.75);
+  vg.addColorStop(0, 'transparent');
+  vg.addColorStop(1, rgba(CONFIG.color_bg, 0.7));
+  ctx.fillStyle = vg; ctx.fillRect(0, 0, W, H);
 
   t++; requestAnimationFrame(draw);
 }
